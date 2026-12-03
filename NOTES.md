@@ -37,14 +37,19 @@ Version **1.0.7** everywhere — iOS build 33, Android versionCode 19.
   Phone landscape is the expensive half: the timer screen pins a ~250px bottom
   band against ~350px of landscape viewport, which leaves the description a
   sliver. That is a layout rework, not a flag flip.
+- **Run `scripts/create-leaderboard-rank-function.sql` in Supabase.** The client
+  half of the ranking fix is merged, but the half that actually removes the
+  1000-row cap is a hand-applied function. Until it is run the app is on the
+  fallback read, which only ranks the top of the board correctly.
+  `src/storage/__tests__/leaderboard-live.test.ts` warns on every run until it is
+  deployed, and PostgREST may need a schema-cache reload to see it (Settings →
+  API). Afterwards, open a real WOD's board once: ordering should be unchanged
+  except among results that were previously tied.
 - **Leaderboard backlog**, all greenfield:
   - Gym / region filters — `profiles` has no such columns, so this needs a
     migration, a view rewrite, UI capture and a backfill decision.
   - Moderation — no scaffolding, and the view omits `user_id`, so rows cannot be
     attributed to an owner for reporting.
-  - `getLeaderboard` sets neither `.order()` nor `.limit()`, so past Supabase's
-    1000-row cap it ranks an arbitrary subset and can show wrong rankings rather
-    than a short list. Latent until a single WOD passes 1000 public Rx results.
 - **Bootleggers promo** (the rugby team get free lifetime access).
   `scripts/grant-lifetime-access.sql` is correct and ready; it needs the real
   email list pasted in. Recipients must sign up first — the grant keys off
@@ -69,6 +74,32 @@ Version **1.0.7** everywhere — iOS build 33, Android versionCode 19.
   matching `scripts/*.sql` makes it vanish for online users. Guarded by
   `src/data/__tests__/supabase-drift.test.ts`. That test **passes silently when
   Supabase is unreachable**, so a green local run is not drift clearance.
+- **The leaderboard ranks in Postgres, not in the client.**
+  `public.get_leaderboard` (`scripts/create-leaderboard-rank-function.sql`)
+  dedupes to each athlete's best with `distinct on` and orders by a score
+  expression that mirrors `score()` in `src/storage/leaderboardStorage.ts` —
+  change one and you must change the other. It ranks across every matching row
+  before it limits, so correctness no longer depends on the result set staying
+  under PostgREST's 1000-row cap. It returns `setof public.leaderboard_entries`,
+  so recreating that view with different columns breaks the function until it is
+  re-run.
+- **The client keeps a fallback read of the view, and its `ORDER BY` is the
+  point.** The SQL is applied by hand and a store build can reach users before it
+  has been, so `getLeaderboard` falls back to reading the view directly. Without
+  an `ORDER BY`, PostgREST returns an *arbitrary* subset past the cap, so the
+  fastest times can be among the dropped rows — a wrong board, not a short one,
+  and a different one between identical requests. Ordered best-first, a clipped
+  read still yields correct top ranks. Its cap is on rows (2000), not athletes:
+  one prolific athlete holds many rows.
+- **The board shows at most 500 athletes, and ties break deterministically.**
+  Both are new with the ranking fix — it used to render everything that came
+  back, and tie order was whatever PostgREST happened to return. Ties now break
+  on the earlier date, then username.
+- **Supabase is not reachable from a cloud session** (the environment's network
+  policy denies the project host), so the live leaderboard and drift tests only
+  really run in CI or on a real machine. The SQL was verified instead against a
+  local Postgres 16 harness: the real view and function scripts, 1601 public rows
+  on one WOD, and the ranking compared against an independent reference.
 - **Bottom safe-area insets are Android-only.** iOS and web already reserve that
   space; adding `insets.bottom` there double-counts and makes the bars too tall.
 - **Lifetime grants use `status = 'active'`, never `'grandfathered'`.**
