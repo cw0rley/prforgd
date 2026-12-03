@@ -16,6 +16,16 @@ and capped fallback read, a 500-athlete cap and deterministic tie-breaking, plus
 one workout. One CI run failed mid-PR (`2d6489d`) and was fixed before merge. The
 SQL still has to be applied by hand.
 
+**2026-12-03 — the modal fix finally merged.** PR #1 merged (`8758e80`) after six
+weeks open. Re-verified against current `main` first — typecheck clean, 5 suites
+and 38 tests passing — because its own CI run was six weeks old and against a base
+three merges behind. Still never run on a device, and not yet shipped.
+
+**2026-12-03 — the handoff was written.** PR #4 merged (`365079e`), splitting the
+project state into seven files under `docs/handoff/`. Writing it surfaced two
+things no repo doc held: the Google Play trader-status deadline of 2027-02-01, and
+a pending transfer of the PRForgd Play listing to another developer account.
+
 **2026-12-03 — `NOTES.md` added and made mandatory.** PR #2 merged (`f70bcdc`),
 with a `CLAUDE.md` rule that every pull request must update it.
 
@@ -44,10 +54,11 @@ globally.
 objects in the `public` schema. Existing objects unaffected; anything new needs an
 explicit `grant`.
 
-**2026-10-23 — modal-reachability work; PR #1 opened and still open.** A session
+**2026-10-23 — modal-reachability work; PR #1 opened, merged six weeks later.** A session
 found that all four modals clipped their dismiss controls off both ends of a short
 viewport, making the video modals impossible to close on phone-landscape web.
-Fixed across all four with tests; **never merged**, pending a device check.
+Fixed across all four with tests, then sat open for six weeks pending a device
+check that never happened. Merged 2026-12-03 as `8758e80` without it.
 
 **2026-10-12 — the drift guard and a real typecheck gate.** `42f4cc2` added
 `supabase-drift.test.ts`; `dc5aa90` made `npx tsc --noEmit` fail CI rather than

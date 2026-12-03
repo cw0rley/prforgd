@@ -208,7 +208,8 @@ landscape web the video modals could not be closed at all.
 Each card now caps its height to the viewport and scrolls its body with the
 dismiss control pinned outside the scroll. `flexShrink` is set explicitly because
 it defaults to `0` in React Native, which would otherwise ignore the cap.
-**This is in PR #1 and is not merged** — see `status.md`.
+Merged 2026-12-03 as `8758e80`, but **never verified on a device** and not yet
+shipped to users — see `status.md`.
 
 ### Measure icon offsets, never eyeball them — 2026-08-04
 Icon-font glyphs render low and slightly off inside their touch target. Four

@@ -84,12 +84,18 @@ tied results.
 *Waiting on: nobody. Needs a machine that can reach Supabase — a cloud session
 cannot.*
 
-### 5. Merge or close PR #1
-See `status.md`. Open since 2026-10-23, CI green, fixes a live bug on the core
-logging path. Needs a real phone in landscape — especially the note modal with the
-keyboard up.
+### 5. Check the merged modal fix on a real phone, then ship it
+PR #1 merged 2026-12-03 (`8758e80`), so the fix is on `main` — but it has **never
+run on a device**, and it is **not in any user's hands**: web needs a manual
+`dist/` deploy and native needs an EAS build, so the bug is still live for
+everyone.
 
-*Waiting on: a device check.*
+Look at phone landscape, especially the save-note modal with the keyboard raised,
+and at the portrait video player, whose height changed from 300px to a correct
+16:9 174px. Then deploy web, and fold the native half into the next build rather
+than cutting one just for this.
+
+*Waiting on: a device check, then a deploy.*
 
 ## Compliance and platform housekeeping
 

@@ -1,14 +1,16 @@
 # Status — what's built, merged, in progress and open
 
-*Last updated 2026-12-03.* `main` is at `11a3a7d`.
+*Last updated 2026-12-03.* `main` is at `8758e80`.
 
 ## Release state
 
 Version **1.0.7** across all three surfaces — iOS build 33, Android versionCode 19.
+`app.json` and `CLAUDE.md` now agree on this; the earlier drift was corrected when
+PR #1 merged.
 
-Note that `app.json` is the source of truth and says build 33 / versionCode 19,
-while `CLAUDE.md` still says build 31 / versionCode 18. That correction is sitting
-inside unmerged PR #1, so the drift persists until that merges.
+**`main` is ahead of what users have.** The modal fix in PR #1 is merged but not
+shipped: web needs a manual `dist/` deploy and native needs an EAS build, so the
+bug it fixes is still live for everyone until one of those happens.
 
 | Surface | State | Confidence |
 | --- | --- | --- |
@@ -41,25 +43,30 @@ age-division filters.
 
 ## Open pull requests
 
-### PR #1 — Keep modal dismiss controls reachable in short viewports
-`fix/modal-landscape-reachability`, head `309e241`. **Open since 2026-10-23.**
+None.
 
-Fixes a live bug: in a short viewport (phone landscape) all four modals clipped
+### Recently closed: PR #1 — modal dismiss controls in short viewports
+Merged 2026-12-03 as `8758e80`, having been open since 2026-10-23. 7 files,
++214/−64.
+
+It fixed a live bug: in a short viewport (phone landscape) all four modals clipped
 their dismiss controls off both ends of the screen with nothing to scroll, so on
 web the video modals could not be closed at all. Two of the four — `PRModal` and
 the save-time note modal — sit on the core logging path, and `PRModal` has no `×`
 and no tap-to-dismiss, so the clipped button was its only way out.
 
-- 7 files, +214/−64. CI green. `mergeable_state: clean` as of 2026-12-03.
-- Also carries the `CLAUDE.md` build-number correction noted above.
-- **Why it has not merged:** it wants a look on a real phone in landscape,
-  particularly the note modal with the keyboard up. Nothing in it was verified on a
-  device — no simulator was available in the session that wrote it.
-- It **predates the NOTES.md rule** and does not update `NOTES.md`. Decide whether
-  to hold it to the rule on rebase or let it through as a grandfathered exception.
-- It changes portrait too: a 310px-wide player was being given 300px of height
+Two caveats carried over from the merge:
+
+- **Still never seen on a device.** No simulator was available in the session that
+  wrote it, and none has run since. The verification was a typecheck, unit tests
+  and layout arithmetic. The note modal with the keyboard raised is the case most
+  worth a real phone. It is also not yet in any user's hands — see "Release state".
+- **It changes portrait too.** A 310px-wide player was being given 300px of height
   (nearly square, so YouTube letterboxed it) and is now 174px, the correct 16:9.
   Deliberate, but worth eyeballing.
+
+It predated the `NOTES.md` rule and did not update `NOTES.md`; it was let through
+as a grandfathered exception and the docs were brought up to date straight after.
 
 ## In progress / partially done
 
