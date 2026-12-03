@@ -16,10 +16,16 @@
 // public key, no AsyncStorage.
 jest.mock('../../lib/supabase', () => {
   const { createClient } = require('@supabase/supabase-js');
+  const ws = require('ws');
   const { SUPABASE_URL, SUPABASE_ANON_KEY } = require('../../lib/supabaseConfig');
   return {
     supabase: createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      // Nothing here uses realtime, but createClient builds a realtime client
+      // eagerly and needs a WebSocket. Node has one natively from 22; CI is on
+      // 20, where leaving this out fails the whole suite at import. Same reason
+      // scripts/seed-supabase.ts polyfills it, and why `ws` is a devDependency.
+      realtime: { transport: ws },
     }),
   };
 });
