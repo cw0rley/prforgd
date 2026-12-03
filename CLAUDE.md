@@ -113,6 +113,14 @@ Both are backed up encrypted in `G:\My Drive\_Code\_Assets\secrets-*.zip`.
 If you need them and don't have them, they can be regenerated from the Supabase,
 Stripe and Google Cloud dashboards.
 
+## Pull requests
+
+Every pull request must include an update to NOTES.md covering what changed,
+what's left, and any decisions.
+
+`NOTES.md` is the running state of the project. Keeping it in the same PR as the
+change is what stops it going stale.
+
 ## Conventions
 
 - Dark UI throughout; theme in `src/theme.ts`, background `#001228`
