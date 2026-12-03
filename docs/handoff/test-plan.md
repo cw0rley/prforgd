@@ -41,7 +41,7 @@ exists covers the things that have actually gone wrong.
 | `src/data/__tests__/supabase-drift.test.ts` | That `src/data/*.ts` has not drifted from the Supabase `workouts` / `movements` tables — the failure mode where adding a workout to the TypeScript file without running the SQL makes it vanish for online users. |
 | `src/storage/__tests__/leaderboard-rank.test.ts` | The leaderboard ranking and tie-breaking logic. |
 | `src/storage/__tests__/leaderboard-live.test.ts` | The leaderboard read end-to-end against the live project; also **warns on every run until `create-leaderboard-rank-function.sql` has been applied**. |
-| `src/lib/__tests__/videoModalSize.test.ts` | *(in unmerged PR #1)* That the video modal fits a range of real viewports, including phone landscape with browser chrome. |
+| `src/lib/__tests__/videoModalSize.test.ts` | That the video modal fits a range of real viewports, including phone landscape with browser chrome. |
 
 ### The drift test passes when it cannot run
 
@@ -56,9 +56,9 @@ means "tests passed" needs qualifying depending on where they ran.
 
 ## Manual verification that cannot be automated here
 
-- **Device landscape.** PR #1's whole purpose is layout correctness in a short
-  viewport and **none of it has been seen on a device.** The note modal with the
-  keyboard raised is the case most worth checking.
+- **Device landscape.** The merged modal fix's whole purpose is layout correctness
+  in a short viewport and **none of it has been seen on a device.** The note modal
+  with the keyboard raised is the case most worth checking.
 - **A real leaderboard board** after the SQL function is applied: ordering should
   be unchanged except among previously tied results.
 - **Web deploys**, by comparing the live JS bundle hash — not by a 200 and the
@@ -71,10 +71,11 @@ means "tests passed" needs qualifying depending on where they ran.
 
 ### Open
 
-- **Modal dismiss controls unreachable in a short viewport.** Fixed in PR #1,
-  **not merged**, so this is still live. Worst on phone-landscape web, where the
-  video modals cannot be closed at all. `PRModal` and the save-note modal are on
-  the core logging path.
+- **Modal dismiss controls unreachable in a short viewport.** Fixed on `main`
+  (PR #1, `8758e80`) but **not yet shipped**, so it is still live for users until
+  web is deployed and a native build goes out. Worst on phone-landscape web, where
+  the video modals cannot be closed at all. `PRModal` and the save-note modal are
+  on the core logging path. The fix itself has never run on a device.
 - **Leaderboard correctness depends on a hand-applied function.** Until
   `create-leaderboard-rank-function.sql` is run, the app uses the ordered fallback
   read, which guarantees the top of the board but not a full correct ranking past

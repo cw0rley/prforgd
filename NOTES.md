@@ -29,11 +29,14 @@ Four things are worth knowing before you touch anything:
 3. **The leaderboard ranking is half-deployed.** The client is merged;
    `scripts/create-leaderboard-rank-function.sql` still has to be run by hand in
    Supabase.
-4. **PR #1 is open and fixes a live bug** — modals that cannot be dismissed in a
-   short viewport. CI is green; it wants a look on a real phone in landscape.
+4. **`main` is ahead of what users have.** The modal fix (PR #1, merged
+   2026-12-03) is on `main` but unshipped — web needs a manual `dist/` deploy,
+   native needs a build — so the bug is still live for everyone. It has also never
+   run on a device.
 
-Web is live and verified. iOS and Android release state is **reported but not
-verified** — see `status.md` for what was and wasn't confirmed.
+There are no open pull requests. Web is live and verified; iOS and Android release
+state is **reported but not verified** — see `status.md` for what was and wasn't
+confirmed.
 
 ## Keeping this current
 
