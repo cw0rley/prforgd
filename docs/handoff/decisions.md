@@ -6,15 +6,6 @@ platform mail.
 
 ## Deploy and infrastructure
 
-### Editing a result updates only the PR badges it affects — 2026-12-21
-`isPR` is stored per result, so correcting one result can make another's badge
-wrong. An edit compares the WOD's PRs before and after and changes only the badges
-that differ. A full recompute was rejected: stored badges may have been earned
-against results since deleted, and would vanish for no visible reason.
-
-Changing a result to Scaled also turns off its leaderboard opt-in, so switching it
-back to Rx never re-publishes it silently.
-
 ### Git auto-deploy on Vercel stays off — 2026-09-23
 `vercel.json` sets `git.deploymentEnabled: false`.
 
@@ -226,6 +217,15 @@ successive guesses were about 9× too small. The values were derived by measurin
 pixel bounding boxes from a device screenshot and converting to RN points:
 chevron `translateX 1, translateY -9`; the header star `translateY -8`. They differ
 because the icon sizes and `lineHeight` differ — **measure each icon separately**.
+
+### Editing a result updates only the PR badges it affects — 2026-12-21
+`isPR` is stored per result, so correcting one result can make another's badge
+wrong. An edit compares the WOD's PRs before and after and changes only the badges
+that differ. A full recompute was rejected: stored badges may have been earned
+against results since deleted, and would vanish for no visible reason.
+
+Changing a result to Scaled also turns off its leaderboard opt-in, so switching it
+back to Rx never re-publishes it silently.
 
 ### Buttons must never wrap — 2026-07-30
 Timer-screen action buttons were split into two equal-width rows with
