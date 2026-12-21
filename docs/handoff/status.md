@@ -70,6 +70,17 @@ as a grandfathered exception and the docs were brought up to date straight after
 
 ## In progress / partially done
 
+### Editing a logged result — built 2026-12-21, not merged or shipped
+On branch `claude/eager-maxwell-vwsb62`. An EDIT button on the Log tab and on the
+WOD page history opens `src/components/EditResultModal.tsx`; the write is
+`updateResult` in `workoutStorage.ts`. Prompted by a result saved as Rx by mistake
+with no way to correct it. No schema change. See `decisions.md` for how PR badges
+and the leaderboard react.
+
+Covered by unit tests and driven in a browser build at phone width. **Not run on a
+device**, and the cloud write was not exercised against real Supabase. Round
+splits are not editable, and are left as they were if the total time is changed.
+
 ### Leaderboard ranking — client merged, database half outstanding
 PR #3 is merged, but the half that actually removes the 1000-row cap is a
 hand-applied SQL function. **Until `scripts/create-leaderboard-rank-function.sql`

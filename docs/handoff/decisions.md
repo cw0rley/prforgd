@@ -6,6 +6,15 @@ platform mail.
 
 ## Deploy and infrastructure
 
+### Editing a result updates only the PR badges it affects — 2026-12-21
+`isPR` is stored per result, so correcting one result can make another's badge
+wrong. An edit compares the WOD's PRs before and after and changes only the badges
+that differ. A full recompute was rejected: stored badges may have been earned
+against results since deleted, and would vanish for no visible reason.
+
+Changing a result to Scaled also turns off its leaderboard opt-in, so switching it
+back to Rx never re-publishes it silently.
+
 ### Git auto-deploy on Vercel stays off — 2026-09-23
 `vercel.json` sets `git.deploymentEnabled: false`.
 

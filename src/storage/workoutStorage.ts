@@ -146,6 +146,77 @@ export async function setResultPublic(resultId: string, isPublic: boolean): Prom
   triggerSync();
 }
 
+export type ResultEdits = Partial<
+  Pick<WorkoutResult, 'rx' | 'timeSeconds' | 'rounds' | 'reps' | 'date' | 'notes'>
+>;
+
+function beats(a: WorkoutResult, b: WorkoutResult): boolean {
+  if (a.timeSeconds !== undefined && b.timeSeconds !== undefined) {
+    return a.timeSeconds < b.timeSeconds;
+  }
+  if (a.rounds !== undefined && b.rounds !== undefined) {
+    return a.rounds * 1000 + (a.reps || 0) > b.rounds * 1000 + (b.reps || 0);
+  }
+  return false;
+}
+
+// Which of a WOD's results beat the best earlier Rx result, by date. As when
+// logging, a first Rx result isn't a PR.
+function computePRIds(results: WorkoutResult[], wodId: string): Set<string> {
+  const ids = new Set<string>();
+  let best: WorkoutResult | null = null;
+  const rxByDate = results
+    .filter((r) => r.wodId === wodId && r.rx)
+    .sort((a, b) => workoutDateMs(a.date) - workoutDateMs(b.date));
+  for (const r of rxByDate) {
+    if (!best) {
+      best = r;
+    } else if (beats(r, best)) {
+      ids.add(r.id);
+      best = r;
+    }
+  }
+  return ids;
+}
+
+// Correct an already-logged result. Returns false if it no longer exists.
+//
+// PR badges are stored per result, so an edit can invalidate other results'
+// badges too (e.g. a scaled score wrongly marked Rx was hiding a later real PR).
+// Only badges this edit actually affects are touched: stored badges reflect the
+// history at the time of logging, which may include since-deleted results.
+export async function updateResult(resultId: string, edits: ResultEdits): Promise<boolean> {
+  let changed: WorkoutResult[] = [];
+  await withLock(KEYS.results, async () => {
+    const results = await getResults();
+    const target = results.find((r) => r.id === resultId);
+    if (!target) return;
+
+    const before = computePRIds(results, target.wodId);
+    Object.assign(target, edits);
+    // The leaderboard is Rx only. Opt out rather than rely on the view's filter,
+    // so switching back to Rx later doesn't silently re-publish.
+    if (!target.rx) target.isPublic = false;
+    const after = computePRIds(results, target.wodId);
+
+    const affectsPR = Object.keys(edits).some((k) => k !== 'notes');
+    const now = new Date().toISOString();
+    changed = results.filter((r) => {
+      const isTarget = r.id === resultId;
+      const flips = before.has(r.id) !== after.has(r.id) && r.isPR !== after.has(r.id);
+      if (flips || (isTarget && affectsPR)) r.isPR = after.has(r.id);
+      if (isTarget || flips) r.updatedAt = now; // wins last-write-wins
+      return isTarget || flips;
+    });
+    await writeJSON(KEYS.results, results);
+    await markDirty();
+  });
+  if (changed.length === 0) return false;
+  changed.forEach(pushNow);
+  triggerSync();
+  return true;
+}
+
 export async function deleteResult(resultId: string): Promise<void> {
   await withLock(KEYS.results, async () => {
     const results = await getResults();

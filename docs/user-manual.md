@@ -106,7 +106,8 @@ Shows every workout you've logged, newest first.
 - Notes (if entered)
 
 **Actions:**
-- **Tap** a workout to do it again with the timer
+- **Tap** a workout to expand it — do it again, log it, edit, share or delete
+- **EDIT** fixes a mistake: Rx/Scaled, score, date or notes. PR badges update to match, and a result changed to Scaled comes off the leaderboard
 - **Long-press** a workout to delete it
 
 **Export:** Tap the download icon at the top to export your data as CSV (for spreadsheets) or JSON (for backups). Data is copied to your clipboard.
@@ -226,6 +227,7 @@ Tap any WOD to see:
 
 **Actions:**
 - Tap a movement chip to watch a video demo
+- Tap EDIT on a past result to correct it
 - Long-press a past result to delete it
 - Tap START or LOG at the bottom
 
