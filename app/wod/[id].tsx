@@ -26,6 +26,7 @@ import {
 import { isFavorite, toggleFavorite } from '../../src/storage/favoritesStorage';
 import { getProfile } from '../../src/storage/profileStorage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { EditResultModal } from '../../src/components/EditResultModal';
 import { colors, spacing } from '../../src/theme';
 import { videoModalSize } from '../../src/lib/videoModalSize';
 
@@ -41,6 +42,7 @@ export default function WodDetailScreen() {
   const [results, setResults] = useState<WorkoutResult[]>([]);
   const [pr, setPr] = useState<WorkoutResult | null>(null);
   const [fav, setFav] = useState(false);
+  const [editing, setEditing] = useState<WorkoutResult | null>(null);
   const [activeVideo, setActiveVideo] = useState<{ name: string; videoId: string } | null>(null);
 
   const { height: videoHeight } = videoModalSize(width, height);
@@ -251,6 +253,14 @@ export default function WodDetailScreen() {
                     </Text>
                   </TouchableOpacity>
                 )}
+                <TouchableOpacity
+                  style={[styles.boardToggle, styles.editBtn]}
+                  onPress={() => setEditing(r)}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons name="create-outline" size={14} color={colors.primary} />
+                  <Text style={styles.editBtnText} numberOfLines={1}>EDIT</Text>
+                </TouchableOpacity>
               </TouchableOpacity>
             ))}
           </View>
@@ -274,6 +284,13 @@ export default function WodDetailScreen() {
           <Text style={styles.logButtonText}>LOG</Text>
         </TouchableOpacity>
       </View>
+
+      <EditResultModal
+        result={editing}
+        wodName={wod.name}
+        onClose={() => setEditing(null)}
+        onSaved={() => { setEditing(null); loadData(); }}
+      />
 
       {/* Video Modal */}
       <Modal
@@ -570,6 +587,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     backgroundColor: colors.card,
     borderColor: colors.prGold,
+  },
+  editBtn: {
+    borderColor: colors.primary,
+  },
+  editBtnText: {
+    color: colors.primary,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.5,
   },
   boardToggleOn: {
     backgroundColor: colors.prGold,

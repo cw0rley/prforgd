@@ -115,7 +115,8 @@ export default function HelpScreen() {
         <Section title="Log — Workout History">
           <P>Shows every workout you've logged, newest first.</P>
           <Bullet>Filter by ALL, PRs, Rx, or Scaled</Bullet>
-          <Bullet>Tap a workout to do it again with the timer</Bullet>
+          <Bullet>Tap a workout to expand it — do it again, log it, edit, share or delete</Bullet>
+          <Bullet>EDIT fixes a mistake: Rx/Scaled, score, date or notes. PR badges update to match.</Bullet>
           <Bullet>Long-press a workout to delete it</Bullet>
           <Bullet>Tap the download icon to export as CSV or JSON</Bullet>
         </Section>

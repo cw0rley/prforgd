@@ -26,6 +26,7 @@ import { getProfile } from '../../src/storage/profileStorage';
 import { formatResultText, shareResultText } from '../../src/lib/share';
 import { getWorkouts } from '../../src/data/workoutData';
 import { onSynced, requestSync } from '../../src/lib/sync';
+import { EditResultModal } from '../../src/components/EditResultModal';
 import { colors, spacing } from '../../src/theme';
 
 export default function HistoryScreen() {
@@ -34,6 +35,7 @@ export default function HistoryScreen() {
   const [filter, setFilter] = useState<'all' | 'fav' | 'pr' | 'rx' | 'scaled'>('all');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<WorkoutResult | null>(null);
   const router = useRouter();
 
   useFocusEffect(
@@ -128,6 +130,7 @@ export default function HistoryScreen() {
   }
 
   return (
+    <>
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <Text style={styles.title}>WORKOUT LOG</Text>
         <View style={styles.logSubRow}>
@@ -286,6 +289,10 @@ export default function HistoryScreen() {
                   <TouchableOpacity style={[styles.actionBtn, styles.doAgainBtnLog]} onPress={() => doAgain(r, 'log')}>
                     <Text style={styles.doAgainTextLog}>LOG</Text>
                   </TouchableOpacity>
+                  <TouchableOpacity style={[styles.actionBtn, styles.shareBtn]} onPress={() => setEditing(r)}>
+                    <Ionicons name="create-outline" size={14} color={colors.primary} />
+                    <Text style={styles.shareText}>EDIT</Text>
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.actionRow}>
                   <TouchableOpacity style={[styles.actionBtn, styles.shareBtn]} onPress={() => handleShare(r)}>
@@ -329,6 +336,13 @@ export default function HistoryScreen() {
           ));
         })()}
       </ScrollView>
+      <EditResultModal
+        result={editing}
+        wodName={editing ? getWodName(editing) : ''}
+        onClose={() => setEditing(null)}
+        onSaved={() => { setEditing(null); loadResults(); }}
+      />
+    </>
   );
 }
 

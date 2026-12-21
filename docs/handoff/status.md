@@ -43,7 +43,7 @@ age-division filters.
 
 ## Open pull requests
 
-None.
+- **PR #6** — let logged results be edited. See "In progress" below.
 
 ### Recently closed: PR #1 — modal dismiss controls in short viewports
 Merged 2026-12-03 as `8758e80`, having been open since 2026-10-23. 7 files,
@@ -69,6 +69,17 @@ It predated the `NOTES.md` rule and did not update `NOTES.md`; it was let throug
 as a grandfathered exception and the docs were brought up to date straight after.
 
 ## In progress / partially done
+
+### Editing a logged result — built 2026-12-21, PR #6, not shipped
+An EDIT button on the Log tab and on the
+WOD page history opens `src/components/EditResultModal.tsx`; the write is
+`updateResult` in `workoutStorage.ts`. Prompted by a result saved as Rx by mistake
+with no way to correct it. No schema change. See `decisions.md` for how PR badges
+and the leaderboard react.
+
+Covered by unit tests and driven in a browser build at phone width. **Not run on a
+device**, and the cloud write was not exercised against real Supabase. Round
+splits are not editable, and are left as they were if the total time is changed.
 
 ### Leaderboard ranking — client merged, database half outstanding
 PR #3 is merged, but the half that actually removes the 1000-row cap is a
