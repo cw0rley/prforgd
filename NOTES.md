@@ -34,11 +34,10 @@ Four things are worth knowing before you touch anything:
    native needs a build — so the bug is still live for everyone. It has also never
    run on a device.
 
-**Built 2026-12-21, on branch `claude/eager-maxwell-vwsb62`, not merged or
-shipped:** logged results can be edited (Rx/Scaled, score, date, notes) from the
+**Built 2026-12-21, in PR #6, not shipped:** logged results can be edited (Rx/Scaled, score, date, notes) from the
 Log tab and the WOD page. No database change needed. See `status.md`.
 
-There are no open pull requests. Web is live and verified; iOS and Android release
+PR #6 is the only open pull request. Web is live and verified; iOS and Android release
 state is **reported but not verified** — see `status.md` for what was and wasn't
 confirmed.
 

@@ -43,7 +43,7 @@ age-division filters.
 
 ## Open pull requests
 
-None.
+- **PR #6** — let logged results be edited. See "In progress" below.
 
 ### Recently closed: PR #1 — modal dismiss controls in short viewports
 Merged 2026-12-03 as `8758e80`, having been open since 2026-10-23. 7 files,
@@ -70,8 +70,8 @@ as a grandfathered exception and the docs were brought up to date straight after
 
 ## In progress / partially done
 
-### Editing a logged result — built 2026-12-21, not merged or shipped
-On branch `claude/eager-maxwell-vwsb62`. An EDIT button on the Log tab and on the
+### Editing a logged result — built 2026-12-21, PR #6, not shipped
+An EDIT button on the Log tab and on the
 WOD page history opens `src/components/EditResultModal.tsx`; the write is
 `updateResult` in `workoutStorage.ts`. Prompted by a result saved as Rx by mistake
 with no way to correct it. No schema change. See `decisions.md` for how PR badges
