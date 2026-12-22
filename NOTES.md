@@ -41,6 +41,18 @@ PR #6 is the only open pull request. Web is live and verified; iOS and Android r
 state is **reported but not verified** — see `status.md` for what was and wasn't
 confirmed.
 
+## Weekly workouts (automated)
+
+A scheduled task adds up to 5 verified workouts every Monday, 6:42 AM Eastern. It writes
+them to Supabase directly, using the service_role key that the cloud environment's
+proxy injects, adds the static entries, runs the live drift test, merges its own PR and
+emails Pat a summary. Each week's SQL is kept in `scripts/add-workouts-<date>.sql` as a
+record. Those files are **already applied**.
+
+- **2026-12-22:** added Nasty Girls, Christine (benchmarks) and Alexander, Kutschbach,
+  Hollywood (heroes). Live in Supabase before merge. Skipped Wilmot: the honoree's
+  full name could not be verified from published sources.
+
 ## Keeping this current
 
 Every pull request must update this file — the rule is in `CLAUDE.md`. In
