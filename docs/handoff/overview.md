@@ -71,8 +71,8 @@ This matters for two reasons:
 
 1. Store email about "an app" is often *not* about PRForgd. An app transfer that
    completed on 2026-11-06 was for Matchday 23, not this app.
-2. PRForgd's own Play listing **is** mid-transfer between developer accounts. See
-   `open-items.md` — it is the single most consequential open item.
+2. PRForgd's own Play listing moved to the `Matchday LLC` developer account on
+   2026-11-18. See `open-items.md` for the follow-up.
 
 ## Goals
 
