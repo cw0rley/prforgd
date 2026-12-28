@@ -52,6 +52,11 @@ record. Those files are **already applied**.
 - **2026-12-22:** added Nasty Girls, Christine (benchmarks) and Alexander, Kutschbach,
   Hollywood (heroes). Live in Supabase before merge. Skipped Wilmot: the honoree's
   full name could not be verified from published sources.
+- **2026-12-28:** added Sean, Brehm (heroes) and Lyla, Ellen, Andi (2021 Girls). Live in
+  Supabase before merge. Skipped: Tama, Alec, Grettel and Ingrid, which each need a movement the app
+  lacks (single-arm farmers carry, sandbag clean, bar-facing burpee); Gage, whose closing row
+  could not be confirmed from crossfit.com; and Lane, which is scored as max reps, a format
+  the app does not support.
 
 ## Keeping this current
 
