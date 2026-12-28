@@ -1,6 +1,6 @@
 # Status — what's built, merged, in progress and open
 
-*Last updated 2026-12-03.* `main` is at `8758e80`.
+*Last updated 2026-12-28.* `main` is at `fe0175a`.
 
 ## Release state
 
@@ -8,15 +8,15 @@ Version **1.0.7** across all three surfaces — iOS build 33, Android versionCod
 `app.json` and `CLAUDE.md` now agree on this; the earlier drift was corrected when
 PR #1 merged.
 
-**`main` is ahead of what users have.** The modal fix in PR #1 is merged but not
-shipped: web needs a manual `dist/` deploy and native needs an EAS build, so the
-bug it fixes is still live for everyone until one of those happens.
+**`main` is ahead of what users have.** The modal fix (PR #1) and result editing
+(PR #6) are merged but not shipped (live web bundle checked 2026-12-28): web needs a manual `dist/` deploy and native needs an EAS build, so the
+modal bug is still live for everyone until one of those happens.
 
 | Surface | State | Confidence |
 | --- | --- | --- |
 | **Web** | Live on prforgd.com | **Verified.** The hourly uptime workflow passed 2026-12-03 11:13 UTC and asserts a 200 *and* the expected page title. |
 | **iOS** | 1.0.7 reported approved and live, released 2026-10-08 | **Unverified.** Last confirmed 2026-10-23. No App Store mail about PRForgd exists after 2026-09-20, and `itunes.apple.com` is blocked from a cloud session. Re-check with `curl "https://itunes.apple.com/lookup?id=6774586516"` from an unrestricted machine. |
-| **Android** | versionCode 19 built, parked on the Play **internal** track | **Unverified**, and complicated by a pending developer-account transfer — see `open-items.md`. |
+| **Android** | versionCode 19 built, parked on the Play **internal** track | **Unverified**, and now under the `Matchday LLC` developer account after the transfer — see `open-items.md`. |
 
 ## What's built and shipped
 
@@ -35,6 +35,9 @@ age-division filters.
 
 | Date | What | Where |
 | --- | --- | --- |
+| 2026-12-28 | Five workouts added by the weekly task: Sean, Brehm, Lyla, Ellen, Andi. | PR #8, `fe0175a` |
+| 2026-12-22 | Five workouts added by the weekly task: Nasty Girls, Christine, Alexander, Kutschbach, Hollywood. | PR #7, `a317a9e` |
+| 2026-12-21 | **Logged results can be edited.** | PR #6, `aaff04b` |
 | 2026-12-03 | **Rank the leaderboard in the database** rather than in a capped client fetch. Adds `public.get_leaderboard`, an ordered + capped fallback read, a 500-athlete cap and deterministic tie-breaking. 456 lines of new tests. | PR #3, `11a3a7d` |
 | 2026-12-03 | **`NOTES.md` plus the rule** that every PR must update it. | PR #2, `f70bcdc` |
 | 2026-10-12 | Supabase drift check; CI typecheck made a real gate. | `42f4cc2`, `dc5aa90` |
@@ -43,7 +46,7 @@ age-division filters.
 
 ## Open pull requests
 
-- **PR #6** — let logged results be edited. See "In progress" below.
+None as of 2026-12-28.
 
 ### Recently closed: PR #1 — modal dismiss controls in short viewports
 Merged 2026-12-03 as `8758e80`, having been open since 2026-10-23. 7 files,
@@ -70,7 +73,7 @@ as a grandfathered exception and the docs were brought up to date straight after
 
 ## In progress / partially done
 
-### Editing a logged result — built 2026-12-21, PR #6, not shipped
+### Editing a logged result — merged 2026-12-21, PR #6, not shipped
 An EDIT button on the Log tab and on the
 WOD page history opens `src/components/EditResultModal.tsx`; the write is
 `updateResult` in `workoutStorage.ts`. Prompted by a result saved as Rx by mistake

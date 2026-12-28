@@ -1,11 +1,18 @@
 # History — timeline
 
-*Last updated 2026-12-03.* Newest first. Assembled from commit history, the
+*Last updated 2026-12-28.* Newest first. Assembled from commit history, the
 2026-09-21 memory export, GitHub pull requests and platform mail. Visible git
 history is shallow (52 commits, oldest `2026-06-15`), so anything earlier comes
 from the memory export rather than from commits.
 
 ## 2026-12
+
+**2026-12-28 — handoff for a new Claude account.** Notes brought up to date and
+scheduled-task prompts saved in `docs/scheduled-tasks.md`. PR #8 merged the same day.
+
+**2026-12-22 — weekly workouts automated.** PR #7 was the first run.
+
+**2026-12-21 — logged results became editable.** PR #6 merged (`aaff04b`).
 
 **2026-12-03 — leaderboard ranking moved into Postgres.** PR #3 merged
 (`11a3a7d`). `getLeaderboard` had neither `.order()` nor `.limit()` and ranked in
@@ -31,10 +38,11 @@ with a `CLAUDE.md` rule that every pull request must update it.
 
 ## 2026-11
 
+**2026-11-18 — the PRForgd Play transfer to `Matchday LLC` completed**, per Google
+support. The email doesn't name the app; it is matched by timing.
+
 **2026-11-13 — PRForgd requested for transfer to `Matchday LLC` on Google Play.**
-From the `PTC Apps` developer account. **No completion notice exists**, so it
-appears still pending. This is the most consequential open item in the project —
-see `open-items.md`.
+From the `PTC Apps` developer account. Completed 2026-11-18.
 
 **2026-11-06 — a different app transfer completed.** Matchday 23, not PRForgd,
 moved to `Matchday LLC`. Recorded here only because it is easy to mistake for the
@@ -46,7 +54,7 @@ submit updates and having the developer profile and all apps removed from Play
 globally.
 
 **Early 2026-11 — two Google Play developer-support cases opened**
-(`8-1359000042279`, `6-0676000041131`). Subject matter not determined.
+(`8-1359000042279`, `6-0676000041131`). Both were app transfers, now complete.
 
 ## 2026-10
 

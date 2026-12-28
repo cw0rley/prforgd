@@ -1,6 +1,6 @@
 # Open items — work left, blockers, and who we're waiting on
 
-*Last updated 2026-12-03.* Ordered by consequence, not by effort.
+*Last updated 2026-12-28.* Ordered by consequence, not by effort.
 
 ## Blockers with external deadlines
 
@@ -26,31 +26,21 @@ content.
 
 *Waiting on: Pat. Nobody else can do this.*
 
-### 2. The PRForgd Play listing is mid-transfer between developer accounts
-On **2026-11-13** a transfer of **PRForgd** from the `PTC Apps` developer account
-to **`Matchday LLC`** was requested. The notice says "Wait for 'Matchday LLC' to
-respond, or cancel the transfer." **No completion notice exists**, so as of
-2026-12-03 it appears still pending.
+### 2. Follow up on the completed Play transfer
+The transfer of **PRForgd** from the `PTC Apps` developer account to **`Matchday LLC`**,
+requested 2026-11-13, was confirmed complete by Google support on **2026-11-18** (case
+`8-1359000042279`). The email doesn't name the app; the case followed the PRForgd request,
+and the Matchday 23 transfer had already completed on 2026-11-06. Confirm in Play Console.
 
-Do not confuse this with the transfer that *completed* on 2026-11-06 — that one
-listed **Matchday 23** only, a different app.
+What it changes:
 
-This gates or complicates several things below:
+- The vc19 internal release and the trader-status declaration should now be handled from
+  the `Matchday LLC` account.
+- **`google-service-account.json` may no longer work for EAS auto-submit.** Its access was
+  granted in the *old* Play Console's Users and permissions. Check, and re-grant if
+  needed, before trusting `eas submit -p android`.
 
-- **Which account owns the vc19 internal release**, and therefore who can promote
-  it to production.
-- **Which developer account the trader-status declaration applies to.** Declaring
-  on the wrong one does not help.
-- **Whether `google-service-account.json` still works for EAS auto-submit.** The
-  key belongs to a service account in the `prforgd-play` Google Cloud project that
-  was granted access via the *old* Play Console's Users and permissions. A transfer
-  very plausibly breaks that grant, which would silently break
-  `eas submit -p android`.
-
-*Waiting on: Matchday LLC to accept or Pat to cancel. Then re-check the service
-account before trusting an Android submit.*
-
-**Resolve this before doing item 3.**
+*Waiting on: Pat, who has the Play Console access.*
 
 ## Shipping
 
@@ -69,7 +59,7 @@ checks" banner does **not** auto-refresh; the source of truth is Test and releas
 Submission activity.
 
 *Waiting on: the teammate's device confirmation — no confirmation had arrived as of
-2026-10-23, and none has been recorded since. Also gated by item 2.*
+2026-10-23, and none has been recorded since.*
 
 ### 4. Run `scripts/create-leaderboard-rank-function.sql` in Supabase
 The client half of the leaderboard ranking fix is merged; this is the half that
@@ -81,8 +71,10 @@ After running it, PostgREST may need a schema-cache reload (Settings → API), a
 real workout's board and confirm the ordering is unchanged except among previously
 tied results.
 
-*Waiting on: nobody. Needs a machine that can reach Supabase — a cloud session
-cannot.*
+Checked 2026-12-28: the function does not exist yet.
+
+*Waiting on: Pat, to run it in the Supabase SQL editor. A cloud session can reach the
+REST API but cannot create functions through it.*
 
 ### 5. Check the merged modal fix on a real phone, then ship it
 PR #1 merged 2026-12-03 (`8758e80`), so the fix is on `main` — but it has **never
@@ -122,9 +114,9 @@ The second of the two long-standing non-blocking Play warnings (deprecated
 edge-to-edge APIs). `edgeToEdgeEnabled: true` is already set in `app.json`; this
 may now be satisfied and simply need re-checking in the Console.
 
-### 8. Two open Google Play developer-support cases
-Case references `8-1359000042279` and `6-0676000041131`, both from early November
-2026. Their subject matter was not determined — see `history.md`.
+### 8. Two Google Play developer-support cases — closed
+`6-0676000041131` and `8-1359000042279` were the two app transfers, completed 2026-11-06
+and 2026-11-18. Nothing left to do.
 
 ## Product backlog
 
